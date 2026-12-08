@@ -1,5 +1,5 @@
 
-import { api } from '../../../frontend/src/api'
+import { api } from '../api.js'
 
 const base = '/api/admin/business-applications'
 
