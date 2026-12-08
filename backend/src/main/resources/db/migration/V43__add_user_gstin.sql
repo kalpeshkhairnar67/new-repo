@@ -1,0 +1,2 @@
+ALTER TABLE users
+    ADD COLUMN gstin VARCHAR(15) NULL;

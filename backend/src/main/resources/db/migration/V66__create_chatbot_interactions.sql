@@ -1,0 +1,21 @@
+CREATE TABLE chatbot_interactions (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_email VARCHAR(320) NULL,
+    question LONGTEXT NOT NULL,
+    answer LONGTEXT NULL,
+    detected_intent VARCHAR(50) NULL,
+    response_route VARCHAR(20) NULL,
+    model VARCHAR(120) NULL,
+    knowledge_found BOOLEAN NOT NULL DEFAULT FALSE,
+    llm_used BOOLEAN NOT NULL DEFAULT FALSE,
+    prompt_tokens INT NOT NULL DEFAULT 0,
+    completion_tokens INT NOT NULL DEFAULT 0,
+    total_tokens INT NOT NULL DEFAULT 0,
+    success BOOLEAN NOT NULL DEFAULT TRUE,
+    error_message TEXT NULL,
+    response_time_ms BIGINT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_chatbot_interactions_created (created_at),
+    INDEX idx_chatbot_interactions_intent (detected_intent),
+    INDEX idx_chatbot_interactions_route (response_route)
+);

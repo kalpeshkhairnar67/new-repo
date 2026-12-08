@@ -1,0 +1,8 @@
+package com.laviab.backend.controller.admin;
+import com.laviab.backend.entity.ServiceRegistration; import com.laviab.backend.repository.ServiceRegistrationRepository; import com.laviab.backend.service.customer.ServiceRegistrationService; import com.laviab.backend.dto.response.ServiceRegistrationResponse; import org.springframework.http.HttpStatus; import org.springframework.web.bind.annotation.*; import org.springframework.web.server.ResponseStatusException; import java.util.List; import java.util.Map;
+@RestController @RequestMapping("/api/admin/services/bookings") public class AdminServiceRegistrationController {
+ private final ServiceRegistrationRepository repo; private final ServiceRegistrationService service;
+ public AdminServiceRegistrationController(ServiceRegistrationRepository r,ServiceRegistrationService s){repo=r;service=s;}
+ @GetMapping public List<ServiceRegistrationResponse> all(@RequestParam(required=false) Long serviceId){List<ServiceRegistration> rows=serviceId==null?repo.findAllByOrderByCreatedAtDesc():repo.findByService_IdOrderByCreatedAtDesc(serviceId);return rows.stream().map(service::response).toList();}
+ @PatchMapping("/{id}/status") public ServiceRegistrationResponse status(@PathVariable Long id,@RequestBody Map<String,String> body){ServiceRegistration r=repo.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Booking not found"));String v=body.getOrDefault("status","").trim().toUpperCase();if(!List.of("CONFIRMED","CANCELLED","COMPLETED").contains(v))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Invalid booking status");r.setRegistrationStatus(v);return service.response(repo.save(r));}
+}

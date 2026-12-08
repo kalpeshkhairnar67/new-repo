@@ -1,0 +1,2 @@
+package com.laviab.backend.repository; import com.laviab.backend.entity.SupportAttachment; import org.springframework.data.jpa.repository.JpaRepository; import java.util.List; import java.util.Optional;
+public interface SupportAttachmentRepository extends JpaRepository<SupportAttachment,Long> { List<SupportAttachment> findByConversationIdOrderByCreatedAtAsc(Long conversationId); Optional<SupportAttachment> findByIdAndUploadedBy(Long id,Long uploadedBy); }

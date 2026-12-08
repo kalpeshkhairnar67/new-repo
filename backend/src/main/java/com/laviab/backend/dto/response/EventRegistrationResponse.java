@@ -1,0 +1,3 @@
+package com.laviab.backend.dto.response;
+import java.math.BigDecimal; import java.time.LocalDateTime;
+public record EventRegistrationResponse(Long id,String registrationNo,Long eventId,String eventTitle,String participantName,String participantEmail,String participantPhone,String participationRole,Integer participantCount,boolean termsAccepted,BigDecimal amount,String currency,BigDecimal walletAmountUsed,BigDecimal razorpayAmount,String paymentMethod,String paymentStatus,String walletTransactionReference,String razorpayOrderId,String registrationStatus,String customerNote,LocalDateTime createdAt,String razorpayKeyId) {}

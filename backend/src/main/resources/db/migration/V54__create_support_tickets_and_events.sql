@@ -1,0 +1,40 @@
+CREATE TABLE support_tickets (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    ticket_number VARCHAR(32) NOT NULL,
+    conversation_id BIGINT NOT NULL,
+    customer_id BIGINT NOT NULL,
+    title VARCHAR(160) NOT NULL,
+    subject VARCHAR(255) NULL,
+    category VARCHAR(80) NULL,
+    priority VARCHAR(16) NOT NULL DEFAULT 'NORMAL',
+    status VARCHAR(24) NOT NULL DEFAULT 'OPEN',
+    assigned_agent_id BIGINT NULL,
+    created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    updated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    resolved_at DATETIME(6) NULL,
+    closed_at DATETIME(6) NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT uk_support_tickets_number UNIQUE (ticket_number),
+    CONSTRAINT uk_support_tickets_conversation UNIQUE (conversation_id),
+    CONSTRAINT fk_support_tickets_conversation FOREIGN KEY (conversation_id) REFERENCES support_conversations(id),
+    CONSTRAINT fk_support_tickets_customer FOREIGN KEY (customer_id) REFERENCES users(id),
+    CONSTRAINT fk_support_tickets_agent FOREIGN KEY (assigned_agent_id) REFERENCES users(id),
+    INDEX idx_support_tickets_customer_created (customer_id, created_at),
+    INDEX idx_support_tickets_status_priority (status, priority),
+    INDEX idx_support_tickets_agent_status (assigned_agent_id, status)
+) ENGINE=InnoDB;
+
+CREATE TABLE support_ticket_events (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    ticket_id BIGINT NOT NULL,
+    actor_id BIGINT NULL,
+    event_type VARCHAR(50) NOT NULL,
+    old_value VARCHAR(255) NULL,
+    new_value VARCHAR(255) NULL,
+    note VARCHAR(1000) NULL,
+    created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (id),
+    CONSTRAINT fk_support_ticket_events_ticket FOREIGN KEY (ticket_id) REFERENCES support_tickets(id) ON DELETE CASCADE,
+    CONSTRAINT fk_support_ticket_events_actor FOREIGN KEY (actor_id) REFERENCES users(id),
+    INDEX idx_support_ticket_events_created (ticket_id, created_at)
+) ENGINE=InnoDB;

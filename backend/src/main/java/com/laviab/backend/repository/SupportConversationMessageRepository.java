@@ -1,0 +1,2 @@
+package com.laviab.backend.repository; import com.laviab.backend.entity.SupportConversationMessage; import org.springframework.data.jpa.repository.JpaRepository; import java.util.List;
+public interface SupportConversationMessageRepository extends JpaRepository<SupportConversationMessage,Long> { List<SupportConversationMessage> findByConversationIdAndInternalFalseOrderByIdAsc(Long conversationId); List<SupportConversationMessage> findByConversationIdOrderByIdAsc(Long conversationId); }

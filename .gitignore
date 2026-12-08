@@ -1,0 +1,23 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+backend/local.properties
+
+# Build output and dependencies
+**/node_modules/
+**/dist/
+**/target/
+**/.gradle/
+
+# Runtime data
+**/uploads/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,2 @@
+ALTER TABLE products
+    ADD COLUMN available_for_sale BOOLEAN NOT NULL DEFAULT TRUE;

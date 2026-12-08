@@ -1,0 +1,8 @@
+package com.laviab.backend.controller.admin;
+import com.laviab.backend.dto.response.EventRegistrationResponse; import com.laviab.backend.entity.EventRegistration; import com.laviab.backend.repository.EventRegistrationRepository; import com.laviab.backend.service.customer.EventRegistrationService; import org.springframework.http.HttpStatus; import org.springframework.web.bind.annotation.*; import org.springframework.web.server.ResponseStatusException; import java.util.List; import java.util.Map;
+@RestController @RequestMapping("/api/admin/events/registrations") public class AdminEventRegistrationController {
+ private final EventRegistrationRepository repo; private final EventRegistrationService service;
+ public AdminEventRegistrationController(EventRegistrationRepository r,EventRegistrationService s){repo=r;service=s;}
+ @GetMapping public List<EventRegistrationResponse> all(@RequestParam(required=false) Long eventId){List<EventRegistration> rows=eventId==null?repo.findAllByOrderByCreatedAtDesc():repo.findByEvent_IdOrderByCreatedAtDesc(eventId);return rows.stream().map(service::response).toList();}
+ @PatchMapping("/{id}/status") public EventRegistrationResponse status(@PathVariable Long id,@RequestBody Map<String,String> body){EventRegistration r=repo.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Registration not found"));String v=body.getOrDefault("status","").trim().toUpperCase();if(!List.of("REGISTERED","CANCELLED","COMPLETED").contains(v))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Invalid registration status");r.setRegistrationStatus(v);return service.response(repo.save(r));}
+}

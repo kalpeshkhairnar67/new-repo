@@ -1,0 +1,22 @@
+const MEDIA = '/images/'
+export const A = {
+  beautyKits: MEDIA + 'glow-skincare-kit.jpg',
+  beautyTools: MEDIA + 'makeup-brush-set.jpg',
+  bridal: MEDIA + 'bridal.jpg',
+  c1: MEDIA + 'c1.jpg',
+  comphero: MEDIA + 'comphero.jpg',
+  e1: MEDIA + 'e1.jpg',
+  e2: MEDIA + 'e2.jpg',
+  e3: MEDIA + 'e3.jpg',
+  emblem: MEDIA + 'emblem.png',
+  facial: MEDIA + 'facial.jpg',
+  fragrance: MEDIA + 'rose-perfume.jpg',
+  hairCare: MEDIA + 'argan-hair-oil.jpg',
+  hero: MEDIA + 'hero.jpg',
+  heroProduct: MEDIA + 'hydrating-face-cream.jpg',
+  makeup: MEDIA + 'makeup.jpg',
+  mask: MEDIA + 'mask.jpg',
+  mk: MEDIA + 'mk.jpg',
+  salon: MEDIA + 'salon.jpg',
+  salonroom: MEDIA + 'salonroom.jpg',
+}

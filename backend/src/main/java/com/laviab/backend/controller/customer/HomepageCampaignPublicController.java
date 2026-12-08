@@ -1,0 +1,4 @@
+package com.laviab.backend.controller.customer;
+import org.springframework.jdbc.core.JdbcTemplate;import org.springframework.web.bind.annotation.*;import java.util.*;
+@RestController @RequestMapping("/api/store/homepage-campaign") public class HomepageCampaignPublicController{private final JdbcTemplate jdbc;public HomepageCampaignPublicController(JdbcTemplate j){jdbc=j;}
+ @GetMapping public Map<String,Object> active(){List<Map<String,Object>> c=jdbc.queryForList("SELECT * FROM homepage_campaigns WHERE is_active=true ORDER BY display_order,id LIMIT 1");if(c.isEmpty())return Map.of("active",false,"cards",List.of());Map<String,Object> out=new LinkedHashMap<>(c.get(0));out.put("active",true);out.put("cards",jdbc.queryForList("SELECT * FROM homepage_campaign_cards WHERE campaign_id=? AND is_active=true ORDER BY display_order,id",c.get(0).get("id")));return out;}}
